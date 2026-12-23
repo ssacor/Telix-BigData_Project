@@ -1,0 +1,16 @@
+# CCS3309 Big Data Group Project — Requirements
+# Install all packages with:  pip install -r requirements.txt
+
+# --- Core Big Data & Machine Learning ---
+pyspark>=3.0        # Big Data processing engine + Machine Learning (MLlib)
+pyhive>=0.7        # Hive client — connect Python/PySpark to Hive for storage & SQL
+pandas>=1.5         # Data manipulation and exploration
+numpy>=1.20         # Numerical operations
+
+# --- Visualization & Maps ---
+folium>=0.12        # Interactive coverage maps (Sri Lanka tiles)
+plotly>=5.0         # Interactive charts and graphs
+matplotlib>=3.5     # Additional plotting for results
+
+# --- Interactive Dashboard ---
+streamlit>=1.0      # Our interactive dashboard (app/ folder)
