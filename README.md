@@ -72,7 +72,7 @@ git push origin shalitha
 
 ## 📖 About This Project
 
-This project builds a **Big Data + Machine Learning pipeline** that analyzes real telecommunication network performance data and predicts the **next-quarter download speed and speed category** (Low / Medium / High) for measured locations in Sri Lanka.
+This project builds a **Big Data + Machine Learning pipeline** that analyzes real telecommunication network performance data and predicts the **next-quarter download speed and speed category** (Good / Fair / Poor) for measured locations in Sri Lanka.
 
 **What it does (planned pipeline):**
 - Processes the original Ookla dataset in batches using PySpark, extracts Sri Lankan records, and stores them in partitioned Parquet and Hive tables.
@@ -142,7 +142,9 @@ Telix-BigData_Project/
 
 **Data preparation:** Tile centres within the [geoBoundaries Sri Lanka boundary](https://www.geoboundaries.org/api/current/gbOpen/LKA/ADM0/) were selected using PySpark and Shapely. All 62 batches were processed, with no duplicate records or missing values in the saved dataset. Hive integration, benchmarking, analysis, ML and the dashboard are the next project stages.
 
-**Speed categories:** **High** 🟢 · **Medium** 🟠 · **Low** 🔴 (thresholds defined using training data only, separately for each network type). Coverage refers to locations with available measurements, not signal strength or confirmed service availability. Areas without measurements are unassessed.
+**Coverage classes:** **Good (≥ 40 Mbps)** 🟢 · **Fair (10–40 Mbps)** 🟠 · **Poor (< 10 Mbps)** 🔴
+
+Coverage refers to locations with available measurements, not signal strength or confirmed service availability. Areas without measurements are unassessed.
 
 **Citation (required in the report):**
 > Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, 2019 Q1 – 2026 Q3. Provided by Ookla, accessed 2026-12-23 from https://registry.opendata.aws/speedtest-global-performance. CC BY-NC-SA 4.0.
@@ -152,9 +154,9 @@ Telix-BigData_Project/
 We plan **two core tasks** with **PySpark MLlib**, using mobile and fixed broadband data separately:
 
 1. **Speed Prediction (Regression)** — predicts next-quarter download speed. Models: Linear Regression / Random Forest. Measured by MAE, RMSE and R².
-2. **Speed Classification (Low / Medium / High)** — predicts the next-quarter speed category. Models: Logistic Regression / Random Forest. Measured by accuracy and macro F1-score.
+2. **Speed Classification (Good / Fair / Poor)** — predicts the next-quarter speed category. Models: Logistic Regression / Random Forest. Measured by accuracy and macro F1-score.
 
-Use the latest observed speed or category as a baseline. The 103,207 usable consecutive-quarter pairs have at least 5 tests and 2 devices in both quarters. Split by target quarter: training through 2024, validation in 2025, and testing in 2026. Fit preprocessing and speed thresholds on training data only.
+Use the latest observed speed or category as a baseline. The 103,207 usable consecutive-quarter pairs have at least 5 tests and 2 devices in both quarters. Split by target quarter: training through 2024, validation in 2025, and testing in 2026. Fit preprocessing on training data only and apply the same predefined speed categories to all data.
 
 **Additional analysis:**
 3. **Areas for investigation** — identify repeated low speeds and insufficient measurements. Compare the historical ranking with latest-speed ranking using the same number of selected areas, and evaluate future low-speed outcomes.
@@ -170,7 +172,7 @@ Use the latest observed speed or category as a baseline. The 103,207 usable cons
 We will use **Streamlit** (not HTML/CSS/JavaScript) for our interactive dashboard. Streamlit lets us build the demo entirely in **Python**, which is simple and works well with our planned ML models.
 
 **What the dashboard will do:**
-- **Color-coded speed map** of Sri Lanka (green = High, amber = Medium, red = Low; unassessed locations marked separately).
+- **Color-coded speed map** of Sri Lanka (green = Good, amber = Fair, red = Poor; unassessed locations marked separately).
 - **Select a measured location** and network type to view its data and next-quarter prediction where available.
 - **Quarterly trends** in download speed, upload speed, latency and test counts.
 - **Areas for investigation** with repeated low speeds or insufficient measurements.
