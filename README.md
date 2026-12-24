@@ -242,4 +242,4 @@ Our project guides (can be added to the repo for reference; the finalized propos
 
 ---
 
-**Made by our team:** Shalitha Sachithra (Leader)    Buddhisha Wijerathne    Omaya Nayagara
+**Made by our team:** Shalitha Sachithra (Leader)  ,  Buddhisha Wijerathne  ,  Omaya Nayagara
