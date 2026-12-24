@@ -22,7 +22,7 @@ This dataset contains historical mobile and fixed broadband performance data in 
 
 ## Download Dataset
 
-[Google Drive – Dataset Download](![https://drive.google.com/drive/folders/1uWdr5tyRoOmIHrHuHIUD0fIVeWLwLaFf?usp=sharing](image.png))
+[Google Drive – Dataset Download](https://drive.google.com/drive/folders/1uWdr5tyRoOmIHrHuHIUD0fIVeWLwLaFf?usp=sharing)
 
 Available formats: CSV and partitioned Parquet.
 
