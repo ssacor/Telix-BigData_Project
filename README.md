@@ -1,12 +1,20 @@
 # CCS3309 Big Data Group Project
 ## Telecommunication Network Quality & Coverage Analytics
 
-**A Big Data + Machine Learning project that analyzes real telecommunication network performance data across Sri Lanka and predicts the network coverage quality for any location.**
+**A Big Data + Machine Learning project that analyzes real telecommunication network performance data across Sri Lanka and predicts next-quarter download speeds and speed categories for measured locations.**
 
 - **Course:** CCS3309 — Big Data (Group Project, 12 weeks, 3 members)
-- **Team:** Shalitha Sachithra (Leader), Buddhisha Wijerathne, Omaya Nayagara
-- **Technologies:** Python, PySpark, Hive, Streamlit
-- **Dataset:** Ookla Speedtest Open Data (Q3 2026, Sri Lanka — 17,796 tiles)
+- **Technologies:** Python, PySpark, Hive, Parquet, Shapely, Streamlit
+- **Dataset:** Ookla Speedtest Open Data (2019 Q1 – 2026 Q3, Sri Lanka — 771,347 quarterly tile records)
+
+
+**Team Members**
+
+| Name | Student ID | Role |
+|---|---|---|
+| Shalitha Sachithra | CIT-24-01-0084 | Leader |
+| Buddhisha Wijerathne | CIT-24-01-0118 | Member |
+| Omaya Nayagara | CIT-24-01-0373 | Member |
 
 > **Start here:** The **Branch Structure** below is the most important part. Read it first so everyone knows where to work and how to save their work.
 
@@ -41,15 +49,15 @@ Our repository has **one `main` branch and four working branches** (three for ou
 1. **Always work on your own member branch** — never work directly on `main` or `development`.
 2. **Commit with your own GitHub account** — do not commit for another member.
 3. **Push your member branch often** so your work is saved and your teammates can see it.
-4. **Send a merge request to `development`** when your code is ready to be shared.
+4. **Open a pull request to `development`** when your code is ready to be shared.
 5. **`main` is protected** — only the leader merges final, approved work into `main`.
 
 ### Quick git commands for your branch
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/CCS3309_BigData_Project.git
-cd CCS3309_BigData_Project
+git clone https://github.com/ssacor/Telix-BigData_Project.git
+cd Telix-BigData_Project
 
 # 2. Checkout your member branch
 git checkout shalitha        # or buddhisha / omaya
@@ -60,32 +68,31 @@ git commit -m "Added dataset loading and exploration"
 git push origin shalitha
 ```
 
-> **Tip:** Use a clear commit message that says **what you did**. Examples: *"Added dataset loading and EDA"*, *"Saved dataset as Hive table"*, *"Added speed prediction model"*.
-
 ---
 
 ## 📖 About This Project
 
-This project builds a **Big Data + Machine Learning pipeline** that analyzes real telecommunication network performance data and predicts the **network coverage quality** (Good / Fair / Poor) for any location in Sri Lanka.
+This project builds a **Big Data + Machine Learning pipeline** that analyzes real telecommunication network performance data and predicts the **next-quarter download speed and speed category** (Low / Medium / High) for measured locations in Sri Lanka.
 
-**What it does:**
-- Loads and stores a real network-performance dataset.
-- Trains **Machine Learning models** to predict download speed and classify coverage quality.
-- Builds an **interactive Streamlit dashboard** where a user can pick a location and get an instant predicted network quality.
+**What it does (planned pipeline):**
+- Processes the original Ookla dataset in batches using PySpark, extracts Sri Lankan records, and stores them in partitioned Parquet and Hive tables.
+- Uses Spark SQL for analysis and compares data processing methods and storage formats.
+- Trains **Machine Learning models** to predict next-quarter download speed and classify speed categories.
+- Builds an **interactive Streamlit dashboard** to show measured network performance, predictions and areas for investigation.
 
 **Why this project:**
 - It solves a **real-world problem** that telecom operators face.
-- It demonstrates **Big Data technologies** (distributed storage and processing) and **Machine Learning**.
+- It demonstrates **Big Data technologies** (batch processing and partitioned storage) and **Machine Learning**.
 - It is **visual and demo-able** — great for presentations and portfolios.
 
 ## 🗂️ Repository Structure
 
 ```
-CCS3309_BigData_Project/
+Telix-BigData_Project/
 ├── app/                      # Streamlit interactive dashboard (our demo)
-├── dataset/                  # Our dataset files (Ookla CSV + original zip)
-├── models/                   # Saved trained ML models
-├── notebooks/                # Jupyter notebooks (EDA, modeling)
+├── dataset/                  # Dataset information and download link
+├── models/                   # Saved trained ML models (planned)
+├── notebooks/                # Jupyter notebooks (extraction, EDA, modeling)
 ├── presentation/             # Progress + final presentation slides
 ├── proposal/                 # Project proposal (Deliverable 01)
 ├── report/                   # Final technical report
@@ -101,9 +108,9 @@ CCS3309_BigData_Project/
 | Folder | What it contains |
 |---|---|
 | **`app/`** | Our **Streamlit dashboard** — the interactive demo app |
-| **`dataset/`** | `sri_lanka_ookla_mobile_2026Q3.csv`, the original Ookla zip, and dataset info |
-| **`models/`** | Saved trained ML models (e.g., speed prediction, classification) |
-| **`notebooks/`** | Jupyter notebooks for EDA, feature engineering, and modeling |
+| **`dataset/`** | [Dataset information and download link](dataset/README.md) for CSV, partitioned Parquet and source files |
+| **`models/`** | Saved trained ML models when available (speed prediction, classification) |
+| **`notebooks/`** | Jupyter notebooks for data extraction, EDA, feature engineering, and modeling |
 | **`source_code/`** | Python scripts: data loading, pipeline, models, utilities |
 | **`results/`** | Model metrics, evaluation results, and visualizations |
 | **`presentation/`** | Progress and final presentation slides |
@@ -114,52 +121,63 @@ CCS3309_BigData_Project/
 
 | Technology | Role in the Project |
 |---|---|
-| **Python** | Main programming language |
-| **PySpark** | Big Data processing + Machine Learning (core engine) |
-| **Hive** | Big Data storage and SQL-style queries (core storage) |
+| **Python / Shapely** | Main programming language and geographic boundary filtering |
+| **PySpark / Spark SQL / MLlib** | Big Data processing, SQL analysis and Machine Learning (core engine) |
+| **Hive / Parquet** | Hive tables over partitioned Parquet files for storage and queries |
 | **Streamlit** | The interactive dashboard (our demo) |
-| **Jupyter Notebooks** | Data exploration and modeling |
+| **Google Colab / Jupyter Notebooks** | Data extraction, exploration and modeling |
 | **Folium / Plotly** | Coverage maps and visualizations |
 | **Git & GitHub** | Version control and code hosting |
 
 ## 📊 The Dataset
 
 - **Source:** Ookla Speedtest Open Data (AWS Open Data)
-- **Period:** Q3 2026 (quarter starting 2026-07-01), **mobile (cellular) tiles**
-- **Area:** Sri Lanka — **17,796 tiles**
-- **License:** CC BY-NC-SA 4.0 (free for academic use with attribution)
+- **Period:** 2019 Q1 – 2026 Q3 (31 quarters), **mobile and fixed broadband tiles**
+- **Original dataset:** 301,440,856 records across 62 Parquet files (15.68 GB)
+- **Area:** Sri Lanka — **771,347 quarterly tile records** (414,129 fixed; 357,218 mobile)
+- **License:** CC BY-NC-SA 4.0 (with attribution, non-commercial use and share-alike conditions)
+- **Download:** [Dataset information and download link](dataset/README.md)
 
-**Fields:** `quadkey`, `avg_d_kbps` (download speed), `avg_u_kbps` (upload speed), `avg_lat_ms` (latency), `tests`, `devices`, `lon`, `lat`.
+**Fields:** `quadkey`, `avg_d_kbps` (download speed), `avg_u_kbps` (upload speed), `avg_lat_ms` (latency), `tests`, `devices`, `lon`, `lat`, `network_type`, `year`, `quarter`.
 
-**Coverage classes:** **Good (≥ 40 Mbps)** 🟢 · **Fair (10–40 Mbps)** 🟠 · **Poor (< 10 Mbps)** 🔴
+**Data preparation:** Tile centres within the [geoBoundaries Sri Lanka boundary](https://www.geoboundaries.org/api/current/gbOpen/LKA/ADM0/) were selected using PySpark and Shapely. All 62 batches were processed, with no duplicate records or missing values in the saved dataset. Hive integration, benchmarking, analysis, ML and the dashboard are the next project stages.
+
+**Speed categories:** **High** 🟢 · **Medium** 🟠 · **Low** 🔴 (thresholds defined using training data only, separately for each network type). Coverage refers to locations with available measurements, not signal strength or confirmed service availability. Areas without measurements are unassessed.
 
 **Citation (required in the report):**
-> Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, Q3 2026. Provided by Ookla, accessed 2026-12-03 from https://registry.opendata.aws/speedtest-global-performance.
+> Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, 2019 Q1 – 2026 Q3. Provided by Ookla, accessed 2026-12-23 from https://registry.opendata.aws/speedtest-global-performance. CC BY-NC-SA 4.0.
 
 ## 🤖 The Machine Learning Tasks
 
-We build **two core models** (two models are enough) with **PySpark MLlib**:
+We plan **two core tasks** with **PySpark MLlib**, using mobile and fixed broadband data separately:
 
-1. **Speed Prediction (Regression)** — predicts the download speed at a location. Models: Random Forest / XGBoost. Measured by RMSE and R².
-2. **Coverage Classification (Good / Fair / Poor)** — classifies a location's coverage. Models: Logistic Regression / Random Forest. Measured by accuracy.
+1. **Speed Prediction (Regression)** — predicts next-quarter download speed. Models: Linear Regression / Random Forest. Measured by MAE, RMSE and R².
+2. **Speed Classification (Low / Medium / High)** — predicts the next-quarter speed category. Models: Logistic Regression / Random Forest. Measured by accuracy and macro F1-score.
 
-**Optional bonus task:**
-3. **Hotspot Clustering (K-Means)** — finds coverage clusters and dead zones. Do this only if we finish the core tasks early.
+Use the latest observed speed or category as a baseline. The 103,207 usable consecutive-quarter pairs have at least 5 tests and 2 devices in both quarters. Split by target quarter: training through 2024, validation in 2025, and testing in 2026. Fit preprocessing and speed thresholds on training data only.
+
+**Additional analysis:**
+3. **Areas for investigation** — identify repeated low speeds and insufficient measurements. Compare the historical ranking with latest-speed ranking using the same number of selected areas, and evaluate future low-speed outcomes.
+
+**Optional bonus tasks:**
+4. **Gradient-Boosted Trees / XGBoost** — compare an additional regression model if suitable.
+5. **Hotspot Clustering (K-Means)** — find geographical groups with similar network performance. Do these only if we finish the core tasks early.
 
 ## 🖥️ The Interactive Dashboard (Streamlit)
 
 **Location:** `app/` folder — a **Streamlit** app (e.g., `app/coverage_dashboard.py`).
 
-We use **Streamlit** (not HTML/CSS/JavaScript) for our interactive dashboard. Streamlit lets us build the demo entirely in **Python**, which is simple and works well with our ML models.
+We will use **Streamlit** (not HTML/CSS/JavaScript) for our interactive dashboard. Streamlit lets us build the demo entirely in **Python**, which is simple and works well with our planned ML models.
 
-**What the dashboard does:**
-- **Color-coded coverage map** of Sri Lanka (green = Good, amber = Fair, red = Poor).
-- **Select a location** (or click on the map) to get an instant **predicted download speed** and **coverage class**.
-- **Adjust the k slider** to retrain the model live.
-- **Preset cities**: Colombo, Negombo, Kandy, Jaffna, Anuradhapura, Galle, Matara, Trincomalee, Kurunegala, Badulla.
-- **Model metrics** (MAE, R², accuracy) shown on the screen.
+**What the dashboard will do:**
+- **Color-coded speed map** of Sri Lanka (green = High, amber = Medium, red = Low; unassessed locations marked separately).
+- **Select a measured location** and network type to view its data and next-quarter prediction where available.
+- **Quarterly trends** in download speed, upload speed, latency and test counts.
+- **Areas for investigation** with repeated low speeds or insufficient measurements.
+- **Optional k slider** to rerun clustering live if the K-Means feature is implemented.
+- **Model metrics** (MAE, RMSE, R², accuracy and macro F1-score) shown on the screen.
 
-**How to run it:**
+**How to run it (once the dashboard is implemented):**
 ```bash
 # 1. Install all required packages
 pip install -r requirements.txt
@@ -176,8 +194,8 @@ Then open the local address in your browser (Streamlit shows it automatically).
    ```bash
    pip install -r requirements.txt
    ```
-3. **Load the dataset** from `dataset/sri_lanka_ookla_mobile_2026Q3.csv`.
-4. **Follow the project guide** step by step (see the related guides below).
+3. **Download the dataset** from [dataset/README.md](dataset/README.md).
+4. **Run the extraction notebook** if you need to reproduce the dataset: open [01_Ookla_PySpark_Extraction.ipynb](notebooks/01_Ookla_PySpark_Extraction.ipynb) in Google Colab and place `source_manifest.csv` and `geoboundaries_LKA_ADM0.geojson` in the `TELIX` folder in My Drive. Run the cells in order.
 5. **Commit and push** your work to your member branch.
 
 ## 📅 Project Timeline (12 Weeks)
@@ -200,17 +218,14 @@ Then open the local address in your browser (Streamlit shows it automatically).
 
 ## 📁 Related Guides
 
-Our project guides (can be added to the repo for reference):
+Our project guides (can be added to the repo for reference; the finalized proposal takes priority over older planning guides):
 
-- **Project Guide** — full details of the project (`CCS3309_Project_Guide_Idea3.pdf`)
-- **Team Work Guide** — step-by-step work guide for our team (`CCS3309_Team_Work_Guide_Idea3.pdf`)
-- **Big Data Technologies Guide** — simple explanations of all Big Data tools (`CCS3309_BigData_Technologies_Guide.pdf`)
-- **Proposal** — the project proposal (`CCS3309_Proposal_Idea3.pdf`)
+- **Proposal** — the finalized project proposal in the [proposal folder](proposal/)
 
 ## ⚠️ Important Rules
 
 1. **Cite the dataset** (Ookla) in the report — required by academic integrity rules.
-2. **Never fabricate results** — always use real metrics (RMSE, R², accuracy).
+2. **Never fabricate results** — always use measured processing performance and real model metrics (MAE, RMSE, R², accuracy, macro F1-score).
 3. **Do not push directly to `main`** — it is the final, protected branch.
 4. **Commit with your own account** — never commit for another member.
 5. **All members contribute** to every deliverable.
@@ -225,4 +240,4 @@ Our project guides (can be added to the repo for reference):
 
 ---
 
-**Made by our team:** Shalitha Sachithra (Leader) · Buddhisha Wijerathne · Omaya Nayagara
+**Made by our team:** Shalitha Sachithra (Leader)    Buddhisha Wijerathne    Omaya Nayagara
